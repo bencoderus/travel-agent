@@ -141,7 +141,3 @@ travel-agent/
 ## Contributing
 
 Contributions are welcome! Please feel free to submit a Pull Request.
-
-## Support
-
-For issues, questions, or suggestions, please open an issue in the repository.
