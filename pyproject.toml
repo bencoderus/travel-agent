@@ -1,7 +1,7 @@
 [project]
 name = "tour-guide-agent"
 author = "Benjamin Iduwe"
-version = "1.0.0"
+version = "0.5.0"
 description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.13"
