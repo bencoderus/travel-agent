@@ -1,11 +1,18 @@
 from dotenv import load_dotenv
 from agents.tour_guide_agent import invoke_agent
 import uuid
-from constants import style
 import sys
 import signal
 
 load_dotenv()
+
+style = {
+    'reset': '\033[0m',
+    'bold': '\033[1m',
+    'cyan': '\033[96m',
+    'yellow': '\033[93m',
+    'green': '\033[92m'
+}
 
 def signal_handler(sig, frame):
     print(f" {style['bold']}{style['green']}Goodbye!{style['reset']}")

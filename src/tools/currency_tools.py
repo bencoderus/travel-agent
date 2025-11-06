@@ -13,7 +13,6 @@ def extract_currency_info(response_json: dict) -> str:
 
     return "\n\n".join(summary)
 
-
 def get_currency_data(currency: str, destination_currency: str) -> str:
     url = "https://google.serper.dev/search"
 

@@ -39,7 +39,6 @@ def save_metadata(thread_id, state):
         if value and value != "None":
             thread_metadata[thread_id][key] = value
 
-
 def get_metadata(thread_id):
     return thread_metadata.get(thread_id)
 
@@ -143,11 +142,6 @@ def should_generate_guide(thread_id: str, query: str, thread_data: dict) -> bool
     has_pending_guide_request = thread_data.get("pending_guide_request")
     is_affirmative = is_affirmative_response(query)
 
-    print("has_guide_request:", has_guide_request)
-    print("has_destination:", has_destination)
-    print("has_pending_guide_request:", has_pending_guide_request)
-    print("is_affirmative:", is_affirmative)
-
     return (has_guide_request and has_destination) or (
         has_pending_guide_request or is_affirmative
     )
@@ -210,7 +204,8 @@ def get_agent():
 
             **INFORMATION GATHERING:**
             Required information:
-            - Travel destination [REQUIRED]
+            - Travel destination [REQUIRED]. 
+                - Ensure it's a city, when a user enters a country ask for the city and country with this format city, country. example Paris, France
             - Spoken languages [REQUIRED]
             - Currency [REQUIRED]
 
@@ -249,26 +244,21 @@ def invoke_agent(thread_id, question):
     """
     Main entry point for agent interactions with guide interception.
     """
-    # Parse user input and extract structured data
     parsed_data = parse_request_data(question)
     save_metadata(thread_id, parsed_data)
     thread_data = get_metadata(thread_id=thread_id)
 
     agent = get_agent()
 
-    # Check if user is requesting a comprehensive guide
     if should_generate_guide(thread_id,question, thread_data):
-        # Generate structured prompt
         structured_prompt = build_structured_prompt(thread_data)
-
-        # Invoke agent with structured prompt
         result = agent.invoke(
             {"messages": [{"role": "user", "content": structured_prompt}]},
             {"configurable": {"thread_id": thread_id}},
         )
         response = result["messages"][-1].content
-
         update_metadata(thread_id, {"pending_guide_request": False})
+
         return response
 
     result = agent.invoke(
