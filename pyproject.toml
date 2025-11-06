@@ -1,0 +1,16 @@
+[project]
+name = "tour-guide-agent"
+author = "Benjamin Iduwe"
+version = "1.0.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "dotenv>=0.9.9",
+    "langchain>=1.0.3",
+    "langchain-openai>=1.0.2",
+    "openai>=2.6.1",
+    "pydantic>=2.12.3",
+    "requests>=2.32.5",
+    "rich>=14.2.0",
+]
