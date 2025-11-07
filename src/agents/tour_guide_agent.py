@@ -183,7 +183,7 @@ def build_structured_prompt(thread_data):
         6. 🏨 Accommodation Budget
         - Give an estimated nightly cost for budget, mid-range, and luxury accommodation in {thread_data.get("destination")}, converted into the traveler's currency ({thread_data.get("currency")})
         """
-    if thread_data.get("trip_date") and thread_data.get("current_location"):
+    if thread_data.get("current_location"):
         prompt += f"""
         7. ✈️ Flight Information
         - Provide flight costs from ONLY the specified current location: {thread_data.get("current_location")} to destination: {thread_data.get("destination")} on: {thread_data.get("trip_date")}

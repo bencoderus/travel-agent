@@ -1,5 +1,5 @@
 [project]
-name = "tour-guide-agent"
+name = "travel-agent"
 author = "Benjamin Iduwe"
 version = "0.5.0"
 description = "Add your description here"
@@ -11,6 +11,5 @@ dependencies = [
     "langchain-openai>=1.0.2",
     "openai>=2.6.1",
     "pydantic>=2.12.3",
-    "requests>=2.32.5",
-    "rich>=14.2.0",
+    "requests>=2.32.5"
 ]

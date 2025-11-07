@@ -15,7 +15,6 @@ def extract_flight_info(response_json: dict) -> str:
             if snippet := result.get("snippet"):
                 summary.append(f"{snippet}")
                 
-
     summary.append(link_summary)
     return "\n\n".join(summary)
 
@@ -31,7 +30,6 @@ def get_flight_data(current_country_code: str, current_city: str, destination: s
         "departure_id": current_city,
         "arrival_id": destination,
     })
-    print('Fetching flight data with payload:', payload)
     headers = {
         'X-API-KEY': os.getenv("SERPER_API_KEY"),
         'Content-Type': 'application/json'
